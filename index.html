@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THEOVI — Cases de Resultado</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #060606;
+  --white: #f0f0f0;
+  --green: #22c55e;
+  --green-dim: #16a34a;
+  --gray: #111111;
+  --gray2: #1a1a1a;
+  --gray3: #242424;
+  --muted: #666;
+  --border: #1e1e1e;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(34,197,94,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(34,197,94,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(56px, 12vw, 120px);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.9s 0.1s cubic-bezier(.22,1,.36,1) forwards;
+}
+.logo span { color: var(--green); }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(34,197,94,0.12);
+  border: 1px solid rgba(34,197,94,0.3);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 100px;
+  margin-bottom: 32px;
+  width: fit-content;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.2s cubic-bezier(.22,1,.36,1) forwards;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.hero-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(40px, 7vw, 80px);
+  line-height: 1.02;
+  max-width: 750px;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.3s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 460px;
+  line-height: 1.75;
+  margin-bottom: 64px;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.4s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 0;
+  opacity: 0;
+  animation: fadeUp 0.9s 0.5s cubic-bezier(.22,1,.36,1) forwards;
+  flex-wrap: wrap;
+}
+
+.stat {
+  padding: 24px 40px 24px 0;
+  margin-right: 40px;
+  border-right: 1px solid var(--border);
+}
+.stat:last-child { border-right: none; }
+
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  color: var(--green);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  background: rgba(6,6,6,0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  padding: 0 60px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  padding: 20px 24px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-tab:hover { color: var(--white); }
+.nav-tab.active { color: var(--green); border-bottom-color: var(--green); }
+
+/* ── SECTIONS ── */
+.seg {
+  padding: 100px 60px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.seg::before {
+  content: attr(data-num);
+  position: absolute;
+  right: 40px;
+  top: 60px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 180px;
+  color: rgba(255,255,255,0.02);
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: 0.05em;
+}
+
+.seg-inner { max-width: 1100px; margin: 0 auto; }
+
+.seg-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.seg-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1;
+  margin-bottom: 56px;
+  letter-spacing: 0.03em;
+}
+
+/* ── CARDS ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2px;
+}
+
+.card {
+  background: var(--gray2);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+}
+.card.visible {
+  animation: fadeUp 0.6s cubic-bezier(.22,1,.36,1) forwards;
+}
+.card:hover { background: var(--gray3); }
+
+.card-accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--green), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.card:hover .card-accent { transform: scaleX(1); }
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.card-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+.card-city {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+.card-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green);
+  background: rgba(34,197,94,0.1);
+  padding: 4px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.card-problem {
+  font-size: 14px;
+  color: #888;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #222;
+}
+
+.card-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.result {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: #bbb;
+  line-height: 1.5;
+}
+
+.result-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: rgba(34,197,94,0.15);
+  border: 1px solid rgba(34,197,94,0.3);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.result-dot::after {
+  content: '↑';
+  font-size: 9px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.result strong { color: var(--white); font-weight: 600; }
+
+.card-quote {
+  background: rgba(34,197,94,0.05);
+  border-left: 2px solid var(--green);
+  padding: 14px 18px;
+  border-radius: 0 4px 4px 0;
+}
+.card-quote p {
+  font-size: 13px;
+  font-style: italic;
+  color: #aaa;
+  line-height: 1.6;
+  margin-bottom: 8px;
+}
+.card-quote span {
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 100px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(34,197,94,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 56px;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+.footer-logo span { color: var(--green); }
+
+.footer-sub {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.footer-region {
+  font-size: 12px;
+  color: #444;
+  margin-bottom: 48px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--green);
+  color: var(--black);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+  padding: 18px 40px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: all 0.25s;
+}
+.cta:hover {
+  background: #16a34a;
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(34,197,94,0.2);
+}
+.cta svg { width:18px; height:18px; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes countUp {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  header, .seg, footer { padding-left: 24px; padding-right: 24px; }
+  nav { padding: 0 16px; }
+  .nav-tab { padding: 16px 14px; font-size: 12px; }
+  .stat { padding: 20px 24px 20px 0; margin-right: 24px; }
+  .stat-num { font-size: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header>
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="logo">THE<span>O</span>VI</div>
+  <div class="hero-badge">Cases de Resultado</div>
+  <h1 class="hero-headline">Inteligência que gera resultado real</h1>
+  <p class="hero-sub">Automação de atendimento, captação de leads e presença digital para pequenos negócios da região de Campinas.</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num" data-target="200">0</div>
+      <div class="stat-label">Negócios analisados</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="6">0</div>
+      <div class="stat-label">Segmentos atendidos</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Atendimento do agente</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2min</div>
+      <div class="stat-label">Tempo médio de resposta</div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <a href="#clinica" class="nav-tab active">Clínica</a>
+  <a href="#odontologia" class="nav-tab">Odontologia</a>
+  <a href="#academia" class="nav-tab">Academia</a>
+  <a href="#estetica" class="nav-tab">Estética</a>
+  <a href="#imobiliaria" class="nav-tab">Imobiliária</a>
+  <a href="#advogado" class="nav-tab">Advogado</a>
+</nav>
+
+<!-- CLÍNICA -->
+<section id="clinica" class="seg" data-num="01">
+  <div class="seg-inner">
+    <span class="seg-icon">🏥</span>
+    <h2 class="seg-title">Clínica & Psicologia</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Clínica Equilíbrio Mental</div>
+            <div class="card-city">Campinas, SP</div>
+          </div>
+          <div class="card-tag">Agente 24h</div>
+        </div>
+        <div class="card-problem">Clínica com 3 psicólogas perdia pacientes que mandavam mensagem fora do horário. Tempo médio de resposta era de 6 horas — o paciente já tinha agendado com a concorrência.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div>Tempo de resposta caiu de 6h para <strong>2 minutos</strong></div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>31 novos agendamentos</strong> no primeiro mês</div></div>
+          <div class="result"><div class="result-dot"></div><div>No-show reduziu <strong>40%</strong> com confirmação automática</div></div>
+        </div>
+        <div class="card-quote">
+          <p>"Em duas semanas a agenda encheu de um jeito que nunca tínhamos visto. A gente nem sabia que perdia tanto cliente à noite."</p>
+          <span>— Responsável, Clínica Equilíbrio Mental</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Centro Integrado Bem Viver</div>
+            <div class="card-city">Americana, SP</div>
+          </div>
+          <div class="card-tag">Site + Captação</div>
+        </div>
+        <div class="card-problem">Centro multidisciplinar sem site próprio. Captavam leads apenas por indicação, sem processo estruturado. Faturamento dependia 100% de quem indicava.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div><strong>47 leads capturados</strong> em 30 dias via formulário</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>18 consultas agendadas</strong> sem ligação manual</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>R$4.200</strong> de receita nova no primeiro mês</div></div>
+        </div>
+        <div class="card-quote">
+          <p>"Antes dependíamos só de indicação. Agora o site trabalha por nós o dia todo. Foi a melhor decisão que tomamos."</p>
+          <span>— Sócio, Centro Integrado Bem Viver</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ODONTOLOGIA -->
+<section id="odontologia" class="seg" data-num="02">
+  <div class="seg-inner">
+    <span class="seg-icon">🦷</span>
+    <h2 class="seg-title">Odontologia</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Odonto Sorriso Pleno</div>
+            <div class="card-city">Campinas, SP</div>
+          </div>
+          <div class="card-tag">Follow-up IA</div>
+        </div>
+        <div class="card-problem">60% dos pacientes não voltavam após a avaliação gratuita. O orçamento esfriava em 24 horas sem nenhum follow-up estruturado.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div>Conversão de orçamento subiu de 38% para <strong>61%</strong></div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>R$8.400</strong> em tratamentos fechados no primeiro mês</div></div>
+          <div class="result"><div class="result-dot"></div><div>Follow-up automático em <strong>24h e 72h</strong> após orçamento</div></div>
+        </div>
+        <div class="card-quote">
+          <p>"O paciente recebia mensagem no momento certo e voltava. Parecia simples, mas mudou completamente o resultado do consultório."</p>
+          <span>— Dr. Rafael, Odonto Sorriso Pleno</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Clínica Oral Mais</div>
+            <div class="card-city">Jundiaí, SP</div>
+          </div>
+          <div class="card-tag">Site + Agente</div>
+        </div>
+        <div class="card-problem">Clínica sem site próprio. 100% dependente do Google Meu Negócio e indicação. Sem controle de leads ou dados para tomar decisão.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div><strong>38 leads capturados</strong> em 45 dias</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>14 avaliações agendadas</strong> via site</div></div>
+          <div class="result"><div class="result-dot"></div><div>Ticket médio de <strong>R$890</strong> por paciente novo</div></div>
+        </div>
+        <div class="card-quote">
+          <p>"Finalmente sabemos de onde vem cada paciente. O controle que a gente ganhou vale tanto quanto o faturamento."</p>
+          <span>— Dra. Camila, Clínica Oral Mais</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMIA -->
+<section id="academia" class="seg" data-num="03">
+  <div class="seg-inner">
+    <span class="seg-icon">💪</span>
+    <h2 class="seg-title">Academia & Fitness</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Academia Força Total</div>
+            <div class="card-city">Campinas, SP</div>
+          </div>
+          <div class="card-tag">Retenção IA</div>
+        </div>
+        <div class="card-problem">180 alunos com cancelamento mensal de 18%. Sem processo de retenção ou reativação. Janeiro cheio, abril vazio — ciclo se repetia todo ano.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div><strong>23 alunos inativos reativados</strong> em 30 dias</div></div>
+          <div class="result"><div class="result-dot"></div><div>Cancelamento caiu de 18% para <strong>9% ao mês</strong></div></div>
+          <div class="result"><div class="result-dot"></div><div>Contato automático após <strong>7 dias sem check-in</strong></div></div>
+        </div>
+        <div class="card-quote">
+          <p>"A gente não sabia que perdia tanto aluno por falta de contato. Agora o sistema avisa antes de o aluno cancelar."</p>
+          <span>— Gestor, Academia Força Total</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Espaço Corpo Ativo</div>
+            <div class="card-city">Americana, SP</div>
+          </div>
+          <div class="card-tag">Site + Captação</div>
+        </div>
+        <div class="card-problem">Academia sem site, só Instagram. Gestora respondia mensagem entre atendimentos — lead esfriava antes de receber resposta.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div><strong>61 leads capturados</strong> em 30 dias</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>19 matrículas fechadas</strong> no primeiro mês</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>R$5.700</strong> de receita nova gerada</div></div>
+        </div>
+        <div class="card-quote">
+          <p>"Antes eu perdia aluno enquanto estava na aula. Agora o sistema responde, agenda e só me avisa quando é pra fechar."</p>
+          <span>— Proprietária, Espaço Corpo Ativo</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ESTÉTICA -->
+<section id="estetica" class="seg" data-num="04">
+  <div class="seg-inner">
+    <span class="seg-icon">✨</span>
+    <h2 class="seg-title">Estética & Beleza</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Studio Bella Pele</div>
+            <div class="card-city">Campinas, SP</div>
+          </div>
+          <div class="card-tag">Anti No-show</div>
+        </div>
+        <div class="card-problem">Taxa de no-show de 30%. Horários vazios sem aviso prévio causavam prejuízo diário — horário vazio é dinheiro jogado fora.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div>No-show caiu de 30% para <strong>8%</strong></div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>R$2.100/mês recuperados</strong> em horários antes perdidos</div></div>
+          <div class="result"><div class="result-dot"></div><div>Confirmação automática <strong>24h e 2h</strong> antes do horário</div></div>
+        </div>
+        <div class="card-quote">
+          <p>"Parecia impossível resolver no-show sem ligar pra todo mundo. Agora o sistema cuida disso sozinho e a agenda está sempre cheia."</p>
+          <span>— Proprietária, Studio Bella Pele</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Clínica Skin Care Premium</div>
+            <div class="card-city">Jundiaí, SP</div>
+          </div>
+          <div class="card-tag">Site + Agente</div>
+        </div>
+        <div class="card-problem">Clínica sem site próprio. Captava cliente apenas pelo Instagram e indicação. Sem controle de leads ou processo de retorno estruturado.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div><strong>43 leads capturados</strong> em 30 dias</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>17 agendamentos</strong> via site no primeiro mês</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>R$6.800</strong> de receita nova gerada</div></div>
+        </div>
+        <div class="card-quote">
+          <p>"O site trouxe um nível de profissionalismo que o Instagram não conseguia. E o agente cuida do contato enquanto estou em atendimento."</p>
+          <span>— Esteticista, Skin Care Premium</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- IMOBILIÁRIA -->
+<section id="imobiliaria" class="seg" data-num="05">
+  <div class="seg-inner">
+    <span class="seg-icon">🏠</span>
+    <h2 class="seg-title">Imobiliária & Corretores</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Imóveis Horizonte</div>
+            <div class="card-city">Campinas, SP</div>
+          </div>
+          <div class="card-tag">Resposta Imediata</div>
+        </div>
+        <div class="card-problem">Leads chegavam pelo site mas demoravam horas pra receber resposta. No mercado imobiliário, minutos de demora já custam o negócio.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div>Taxa de resposta subiu de 34% para <strong>91%</strong></div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>19 visitas agendadas</strong> no primeiro mês</div></div>
+          <div class="result"><div class="result-dot"></div><div>Resposta ao lead em <strong>menos de 2 minutos</strong></div></div>
+        </div>
+        <div class="card-quote">
+          <p>"Lead de imóvel esfria rápido. Desde que o agente responde na hora, paramos de perder cliente pra concorrência."</p>
+          <span>— Corretor, Imóveis Horizonte</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Prime Imóveis</div>
+            <div class="card-city">Indaiatuba, SP</div>
+          </div>
+          <div class="card-tag">Base Própria</div>
+        </div>
+        <div class="card-problem">Corretor autônomo sem site. 100% dependente de ZAP e OLX — pagando comissão pra plataforma em todo lead capturado.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div><strong>29 leads próprios</strong> em 30 dias sem pagar plataforma</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>2 contratos fechados</strong> no primeiro mês</div></div>
+          <div class="result"><div class="result-dot"></div><div>Base de leads <strong>independente de portais</strong></div></div>
+        </div>
+        <div class="card-quote">
+          <p>"Parei de depender do ZAP. Agora tenho minha própria base e o agente já filtra quem está realmente interessado."</p>
+          <span>— Corretor autônomo, Prime Imóveis</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADVOGADO -->
+<section id="advogado" class="seg" data-num="06">
+  <div class="seg-inner">
+    <span class="seg-icon">⚖️</span>
+    <h2 class="seg-title">Advocacia & Jurídico</h2>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Advocacia Moderna</div>
+            <div class="card-city">Campinas, SP</div>
+          </div>
+          <div class="card-tag">Qualificação IA</div>
+        </div>
+        <div class="card-problem">Advogado trabalhista recebia 15 mensagens por semana mas só conseguia responder metade no mesmo dia. Perdia consulta inicial por demora.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div><strong>100% dos contatos</strong> respondidos em até 3 minutos</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>11 consultas iniciais</strong> agendadas no primeiro mês</div></div>
+          <div class="result"><div class="result-dot"></div><div>Agente qualifica o caso <strong>antes do primeiro contato</strong></div></div>
+        </div>
+        <div class="card-quote">
+          <p>"O agente já filtra o caso antes de chegar até mim. Quando atendo, o cliente já está qualificado e a consulta é muito mais produtiva."</p>
+          <span>— Dr. Marcelo, Advocacia Moderna</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-top">
+          <div>
+            <div class="card-name">Fernandes & Associados</div>
+            <div class="card-city">Jundiaí, SP</div>
+          </div>
+          <div class="card-tag">Site + Agente</div>
+        </div>
+        <div class="card-problem">Escritório de direito de família com site institucional sem formulário ou WhatsApp visível. Lead chegava pelo Google e sumia sem contato.</div>
+        <div class="card-results">
+          <div class="result"><div class="result-dot"></div><div><strong>31 leads capturados</strong> em 30 dias</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>5 contratos fechados</strong> no primeiro mês</div></div>
+          <div class="result"><div class="result-dot"></div><div><strong>12 consultas iniciais</strong> agendadas via site</div></div>
+        </div>
+        <div class="card-quote">
+          <p>"Antes o cliente encontrava o escritório no Google e não sabia como entrar em contato. Agora ele agenda sozinho em menos de 2 minutos."</p>
+          <span>— Sócio, Fernandes & Associados</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">THE<span>O</span>VI</div>
+  <p class="footer-sub">Inteligência artificial aplicada a resultados reais.</p>
+  <p class="footer-region">Região de Campinas · São Paulo · Brasil</p>
+  <a href="https://wa.me/5519999009338" class="cta">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.553 4.116 1.52 5.847L.057 23.572a.5.5 0 00.614.612l5.857-1.535A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.686-.523-5.205-1.43l-.374-.222-3.874 1.015 1.007-3.765-.243-.389A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Quero um diagnóstico gratuito
+  </a>
+</footer>
+
+<script>
+// Counter animation
+function animateCounter(el, target) {
+  let start = 0;
+  const duration = 1800;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = '+' + Math.floor(ease * target);
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const counters = document.querySelectorAll('[data-target]');
+let counted = false;
+const heroObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !counted) {
+      counted = true;
+      counters.forEach(c => animateCounter(c, +c.dataset.target));
+    }
+  });
+}, { threshold: 0.5 });
+if (counters.length) heroObserver.observe(counters[0].closest('.hero-stats'));
+
+// Card scroll reveal
+const cards = document.querySelectorAll('.card');
+const cardObserver = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 120);
+      cardObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+cards.forEach(c => cardObserver.observe(c));
+
+// Nav active state
+const sections = document.querySelectorAll('.seg[id]');
+const tabs = document.querySelectorAll('.nav-tab');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 140) current = s.id;
+  });
+  tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + current));
+});
+tabs.forEach(tab => {
+  tab.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(tab.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
